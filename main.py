@@ -30,4 +30,8 @@ def main():
         print(f" {menu_dict[choice]} is coming soon.\n")
 
 
-main()
+if __name__ == "__main__":
+    try:
+        main()
+    except (KeyboardInterrupt, EOFError):
+        print("\n\n Quiz stopped. Goodbye!")
