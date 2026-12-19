@@ -20,6 +20,10 @@ def show_menu():
 
 
 def play_quiz(quizzes):
+    if not quizzes:
+        print(" There are no quizzes yet. Add one first.")
+        return None
+
     correct = 0
     for number, quiz in enumerate(quizzes, start=1):
         quiz.display(number)
@@ -29,7 +33,17 @@ def play_quiz(quizzes):
             correct += 1
         else:
             print(f" Wrong. The answer is {quiz.answer}) {quiz.answer_text()}.")
+
+    show_result(correct, len(quizzes))
     return correct
+
+
+def show_result(correct, total):
+    percent = round(correct / total * 100)
+    print()
+    print("========================================")
+    print(f" Result: {correct} out of {total} correct ({percent}%)")
+    print("========================================")
 
 
 def main():
