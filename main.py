@@ -75,6 +75,20 @@ def show_quiz_list(quizzes):
         print(f"    Answer: {quiz.answer}) {quiz.answer_text()}")
 
 
+def update_best_score(score, best_score):
+    if best_score is None or score > best_score:
+        print(f" New best score: {score}!")
+        return score
+    return best_score
+
+
+def show_best_score(best_score):
+    if best_score is None:
+        print(" No quiz has been played yet. Play one to set a best score.")
+    else:
+        print(f" Best score: {best_score} correct")
+
+
 def save_state(quizzes, best_score):
     data = {
         "quizzes": [quiz.to_dict() for quiz in quizzes],
@@ -93,7 +107,10 @@ def main():
         choice = ask_number(" Choose: ", 1, len(menu_dict))
 
         if choice == 1:
-            play_quiz(quizzes)
+            score = play_quiz(quizzes)
+            if score is not None:
+                best_score = update_best_score(score, best_score)
+                save_state(quizzes, best_score)
             print()
             continue
 
@@ -108,11 +125,13 @@ def main():
             print()
             continue
 
-        if choice == 5:
-            print(" Goodbye!")
-            break
+        if choice == 4:
+            show_best_score(best_score)
+            print()
+            continue
 
-        print(f" {menu_dict[choice]} is coming soon.\n")
+        print(" Goodbye!")
+        break
 
 
 if __name__ == "__main__":
