@@ -64,6 +64,17 @@ def add_quiz(quizzes):
     print(" Quiz added.")
 
 
+def show_quiz_list(quizzes):
+    if not quizzes:
+        print(" There are no quizzes yet. Add one first.")
+        return
+
+    print(f"\n Quiz list ({len(quizzes)} quizzes)")
+    for number, quiz in enumerate(quizzes, start=1):
+        print(f" {number}. {quiz.question}")
+        print(f"    Answer: {quiz.answer}) {quiz.answer_text()}")
+
+
 def save_state(quizzes, best_score):
     data = {
         "quizzes": [quiz.to_dict() for quiz in quizzes],
@@ -89,6 +100,11 @@ def main():
         if choice == 2:
             add_quiz(quizzes)
             save_state(quizzes, best_score)
+            print()
+            continue
+
+        if choice == 3:
+            show_quiz_list(quizzes)
             print()
             continue
 
