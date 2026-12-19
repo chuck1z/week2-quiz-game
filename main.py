@@ -1,9 +1,11 @@
+from input_utils import ask_number
+
 menu_dict = {
-    '1': 'Play Quiz',
-    '2': 'Add Quiz',
-    '3': 'Quiz List',
-    '4': 'Check Score',
-    '5': 'Exit'
+    1: 'Play Quiz',
+    2: 'Add Quiz',
+    3: 'Quiz List',
+    4: 'Check Score',
+    5: 'Exit'
 }
 
 
@@ -19,13 +21,9 @@ def show_menu():
 def main():
     while True:
         show_menu()
-        choice = input(" Choose: ").strip()
+        choice = ask_number(" Choose: ", 1, len(menu_dict))
 
-        if choice not in menu_dict:
-            print(" Invalid input. Enter a number from 1 to 5.\n")
-            continue
-
-        if choice == '5':
+        if choice == 5:
             print(" Goodbye!")
             break
 
