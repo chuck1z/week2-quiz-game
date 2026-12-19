@@ -111,10 +111,51 @@ class QuizGame:
         else:
             print(f" Best score: {self.best_score} correct")
 
+    def load(self):
+        """Read quizzes and best score from the state file, or fall back to defaults."""
+        try:
+            with open(self.state_file, "r", encoding="utf-8") as file:
+                data = json.load(file)
+            quizzes, best_score = self.parse_state(data)
+        except FileNotFoundError:
+            print(" No saved data found. Starting with the default quizzes.\n")
+            return
+        except (json.JSONDecodeError, UnicodeDecodeError, ValueError) as error:
+            print(f" The save file is broken ({error}).")
+            print(" Restoring the default quizzes.\n")
+            self.quizzes = get_default_quizzes()
+            self.best_score = None
+            self.save()
+            return
+        except OSError as error:
+            print(f" Could not read the save file ({error}). Using the default quizzes.\n")
+            return
+
+        self.quizzes = quizzes
+        self.best_score = best_score
+
+    @staticmethod
+    def parse_state(data):
+        if not isinstance(data, dict):
+            raise ValueError("expected a JSON object")
+        if not isinstance(data.get("quizzes"), list):
+            raise ValueError('"quizzes" must be a list')
+
+        quizzes = [Quiz.from_dict(item) for item in data["quizzes"]]
+
+        best_score = data.get("best_score")
+        if best_score is not None and (type(best_score) is not int or best_score < 0):
+            raise ValueError('"best_score" must be a whole number or null')
+
+        return quizzes, best_score
+
     def save(self):
         data = {
             "quizzes": [quiz.to_dict() for quiz in self.quizzes],
             "best_score": self.best_score,
         }
-        with open(self.state_file, "w", encoding="utf-8") as file:
-            json.dump(data, file, ensure_ascii=False, indent=2)
+        try:
+            with open(self.state_file, "w", encoding="utf-8") as file:
+                json.dump(data, file, ensure_ascii=False, indent=2)
+        except OSError as error:
+            print(f" Could not save to {self.state_file.name} ({error}).")
