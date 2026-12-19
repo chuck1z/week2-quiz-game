@@ -80,3 +80,7 @@ week2-quiz-game/
 | `best_score` | number or `null` | Most correct answers in one game, or `null` if no game has been played yet. |
 
 The file is in `.gitignore` because it changes every time you play. Delete it to go back to the default quizzes.
+
+## Git practice
+
+This section was added from a second clone, pushed, then pulled into the original folder.
