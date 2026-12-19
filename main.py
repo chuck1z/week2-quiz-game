@@ -1,3 +1,4 @@
+from default_quizzes import get_default_quizzes
 from input_utils import ask_number
 
 menu_dict = {
@@ -18,10 +19,30 @@ def show_menu():
     print("========================================")
 
 
+def play_quiz(quizzes):
+    correct = 0
+    for number, quiz in enumerate(quizzes, start=1):
+        quiz.display(number)
+        choice = ask_number(" Your answer: ", 1, 4)
+        if quiz.is_correct(choice):
+            print(" Correct!")
+            correct += 1
+        else:
+            print(f" Wrong. The answer is {quiz.answer}) {quiz.answer_text()}.")
+    return correct
+
+
 def main():
+    quizzes = get_default_quizzes()
+
     while True:
         show_menu()
         choice = ask_number(" Choose: ", 1, len(menu_dict))
+
+        if choice == 1:
+            play_quiz(quizzes)
+            print()
+            continue
 
         if choice == 5:
             print(" Goodbye!")
