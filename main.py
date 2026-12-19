@@ -1,5 +1,11 @@
+import json
+from pathlib import Path
+
 from default_quizzes import get_default_quizzes
-from input_utils import ask_number
+from input_utils import ask_number, ask_text
+from quiz import Quiz
+
+STATE_FILE = Path(__file__).parent / "state.json"
 
 menu_dict = {
     1: 'Play Quiz',
@@ -46,8 +52,30 @@ def show_result(correct, total):
     print("========================================")
 
 
+def add_quiz(quizzes):
+    print("\n Add a new quiz")
+    question = ask_text(" Question: ")
+    choices = []
+    for i in range(1, 5):
+        choices.append(ask_text(f" Choice {i}: "))
+    answer = ask_number(" Correct answer (1-4): ", 1, 4)
+
+    quizzes.append(Quiz(question, choices, answer))
+    print(" Quiz added.")
+
+
+def save_state(quizzes, best_score):
+    data = {
+        "quizzes": [quiz.to_dict() for quiz in quizzes],
+        "best_score": best_score,
+    }
+    with open(STATE_FILE, "w", encoding="utf-8") as file:
+        json.dump(data, file, ensure_ascii=False, indent=2)
+
+
 def main():
     quizzes = get_default_quizzes()
+    best_score = None
 
     while True:
         show_menu()
@@ -55,6 +83,12 @@ def main():
 
         if choice == 1:
             play_quiz(quizzes)
+            print()
+            continue
+
+        if choice == 2:
+            add_quiz(quizzes)
+            save_state(quizzes, best_score)
             print()
             continue
 

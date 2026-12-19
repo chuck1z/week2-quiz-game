@@ -18,3 +18,12 @@ def ask_number(prompt, low, high):
             continue
 
         return number
+
+
+def ask_text(prompt):
+    """Keep asking until the user types something that is not blank."""
+    while True:
+        text = input(prompt).strip()
+        if text:
+            return text
+        print(" This can't be empty. Please type something.")
